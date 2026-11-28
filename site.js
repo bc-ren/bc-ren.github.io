@@ -67,6 +67,13 @@ addEventListener("hashchange", scheduleNavigationUpdate);
 document.querySelector(".publication-list").addEventListener("toggle", scheduleNavigationUpdate, true);
 scheduleNavigationUpdate();
 
+const newsList = document.querySelector(".news-list");
+const newsItems = [...newsList.children];
+newsItems.sort((first, second) =>
+  second.querySelector("time").dateTime.localeCompare(first.querySelector("time").dateTime)
+);
+newsList.replaceChildren(...newsItems.slice(0, 10));
+
 const filters = document.querySelector(".publication-filters");
 const filterButtons = [...filters.querySelectorAll("button")];
 const publications = [...document.querySelectorAll(".publication")];
