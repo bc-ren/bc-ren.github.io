@@ -22,6 +22,7 @@
   --sage: #e4f0e7;
   --mint-white: #fcfdfd;
   --gutter: clamp(1.2rem, 4.6vw, 4.5rem);
+  --shell-width: 73rem;
   --header-height: 4.25rem;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-family: Geist, "Helvetica Neue", Arial, sans-serif;
@@ -47,7 +48,7 @@ img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .shell {
-  width: min(73rem, calc(100% - 2 * var(--gutter)));
+  width: min(var(--shell-width), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
 
@@ -451,17 +452,6 @@ h2 {
 }
 .news-list strong { color: var(--ink); font-weight: 640; }
 
-@media (min-width: 58rem) {
-  .news-list li {
-    display: grid;
-    grid-template-columns: 6.25rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.65rem;
-  }
-
-  .news-list p { margin-top: 0; }
-}
-
 .cv-section {
   padding-block: clamp(2rem, 3.4vw, 3.25rem);
   border-top: 1px solid var(--line);
@@ -498,6 +488,44 @@ h2 {
 .footer-name { color: var(--ink); font-weight: 650; }
 .footer-email { overflow-wrap: anywhere; }
 .back-to-top { flex: none; font-weight: 560; }
+
+@media (min-width: 50rem) {
+  :root {
+    font-size: 66.6667%;
+    --shell-width: 85rem;
+  }
+
+  body { font-size: 1.2rem; }
+  .brand-mark { font-size: 0.88rem; }
+  .site-nav a, .profile-link { font-size: 1.1rem; }
+
+  .profile {
+    grid-template-columns: minmax(0, 47.5rem) clamp(14rem, 36vw, 27.5rem);
+    padding-block: 2.8rem 3rem;
+  }
+
+  .profile-intro { max-width: 43rem; font-size: 1.2rem; }
+  .academic-content { row-gap: 2.65rem; }
+  .news-list { gap: 0.58rem; }
+
+  .news-list li {
+    display: grid;
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .news-list p, .interest-list p { font-size: 1.2rem; line-height: 1.43; }
+  .news-list p { margin-top: 0; }
+  .interest-list h3, .cv-list h4 { font-size: 1.23rem; }
+  .cv-group h3, .paper-copy h3 { font-size: 1.35rem; }
+  .publication { grid-template-columns: 8rem minmax(0, 1fr); }
+  .paper-copy h3 { max-width: 54rem; }
+
+  .news-list time, .paper-index, .publication-filters button, .cv-period { font-size: 1.02rem; }
+  .paper-authors, .paper-citation, .cv-location, .cv-description, .site-footer { font-size: 1.09rem; }
+  .publication-filters button, .paper-citation summary { min-height: 2.25rem; }
+}
 
 @media (max-width: 44rem) {
   :root { --header-height: 3.8rem; }
