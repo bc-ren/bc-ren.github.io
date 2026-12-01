@@ -164,9 +164,9 @@ img { display: block; max-width: 100%; }
 
 .profile {
   display: grid;
-  grid-template-columns: minmax(0, 38.5rem) clamp(13rem, 32vw, 23rem);
+  grid-template-columns: minmax(0, 38rem) clamp(14rem, 36vw, 27.5rem);
   align-items: center;
-  column-gap: clamp(1.55rem, 5vw, 4.5rem);
+  column-gap: clamp(1.55rem, 4.1vw, 3.6rem);
   padding-block: clamp(2.5rem, 4vw, 3.4rem) clamp(2.8rem, 4.6vw, 4rem);
   padding-inline-end: clamp(0.5rem, 2.2vw, 2rem);
 }
@@ -222,82 +222,132 @@ img { display: block; max-width: 100%; }
 .profile-link-primary:hover { border-color: var(--accent); background: var(--accent); }
 
 .profile-portrait {
-  --portrait-offset: clamp(0.9rem, 2.7vw, 2.15rem);
-  --portrait-corner: clamp(0.8rem, 1.8vw, 1.5rem);
+  --portrait-x: 0;
+  --portrait-y: 0;
   position: relative;
+  display: grid;
   isolation: isolate;
+  place-items: center;
+  aspect-ratio: 1.08;
   margin: 0;
-  padding: clamp(0.35rem, 1vw, 0.75rem) var(--portrait-offset) var(--portrait-offset) 0;
+  perspective: 50rem;
 }
 
-.profile-portrait::before, .profile-portrait::after {
+.portrait-field {
   position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 36% 42% at 40% 44%, #fae9db, transparent),
+    radial-gradient(ellipse 44% 41% at 55% 56%, #dcefe8, transparent);
+  pointer-events: none;
+}
+
+.portrait-field::before {
+  position: absolute;
+  inset: 17% 9% 11% 26%;
+  border: 1px solid #446b6d;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(ellipse at 66% 50%, transparent 0 0.98rem, rgb(191 229 220 / 22%) 1.02rem, transparent 1.08rem 1.36rem),
+    radial-gradient(ellipse at 78% 61%, #58887b, #2a5359 58%, #172f3b);
+  box-shadow: 0 0.65rem 2.1rem rgb(38 82 83 / 16%);
   content: "";
 }
 
-.profile-portrait::before {
-  z-index: -2;
-  inset: 0 16% 9% -4%;
-  transform: rotate(-6deg);
-  border: 1px solid #e9d9ca;
-  border-radius: var(--portrait-corner);
-  background: linear-gradient(150deg, #faf0e7, #fffaf6);
-}
-
-.profile-portrait::after {
-  z-index: -1;
-  inset: 9% 0 0 12%;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--portrait-corner)) 0,
-    100% var(--portrait-corner),
-    100% calc(100% - var(--portrait-corner)),
-    calc(100% - var(--portrait-corner)) 100%,
-    0 100%
-  );
-  background:
-    radial-gradient(ellipse at 100% 100%, #35615e, transparent 55%),
-    linear-gradient(rgb(199 229 219 / 17%) 1px, transparent 1px) 0 0 / 1rem 1rem,
-    linear-gradient(90deg, rgb(199 229 219 / 17%) 1px, transparent 1px) 0 0 / 1rem 1rem,
-    #203c45;
-}
-
-.portrait-accent {
+.portrait-orbit {
   position: absolute;
-  right: calc(var(--portrait-offset) * 0.56);
-  bottom: calc(var(--portrait-offset) * 0.64);
-  width: clamp(0.23rem, 0.55vw, 0.45rem);
-  aspect-ratio: 1;
-  border: 1px solid #d4f0e1;
+  inset: 50% auto auto 50%;
+  width: var(--orbit-width);
+  height: var(--orbit-height);
+  transform: translate(-50%, -50%) rotate(var(--orbit-angle));
+  border: 1px solid var(--orbit-color);
   border-radius: 50%;
-  background: #9ed2be;
-  box-shadow: 0 0 0 0.22rem rgb(158 210 190 / 18%);
 }
 
-.portrait-frame {
-  position: relative;
-  padding: 0.28rem;
-  border: 1px solid #ede6df;
-  border-radius: var(--portrait-corner) var(--portrait-corner) 0.58rem var(--portrait-corner);
-  background: var(--page);
-  box-shadow: 0 0.85rem 1.6rem rgb(32 52 73 / 13%), 0 0.12rem 0.35rem rgb(32 52 73 / 8%);
+.portrait-orbit-outer {
+  --orbit-width: 98%;
+  --orbit-height: 67%;
+  --orbit-angle: -29deg;
+  --orbit-color: #7eb4a9;
+  border-block-start-color: #d1a48b;
+}
+
+.portrait-orbit-inner {
+  --orbit-width: 91%;
+  --orbit-height: 58%;
+  --orbit-angle: -29deg;
+  --orbit-color: #aacbc1;
+}
+
+.portrait-orbit-cross {
+  --orbit-width: 88%;
+  --orbit-height: 70%;
+  --orbit-angle: 26deg;
+  --orbit-color: #a6bac9;
+  border-style: dashed;
+}
+
+.portrait-orbit-front {
+  --orbit-width: 88%;
+  --orbit-height: 46%;
+  --orbit-angle: -18deg;
+  --orbit-color: #caa482;
+  z-index: 1;
+  top: 67%;
+  clip-path: inset(69% -1% -1%);
+  pointer-events: none;
+}
+
+.portrait-point {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  width: clamp(0.23rem, 0.66vw, 0.59rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 50%;
+  background: var(--point-color);
+  box-shadow: 0 0 0 0.2rem rgb(124 161 159 / 17%);
+}
+
+.portrait-subject {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  filter: drop-shadow(0 0.75rem 0.85rem rgb(23 48 55 / 24%));
+  mask-image: linear-gradient(#000 84%, transparent 96%);
 }
 
 .portrait-image {
-  width: 100%;
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  width: 130%;
+  max-width: none;
   height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: calc(var(--portrait-corner) - 0.28rem) calc(var(--portrait-corner) - 0.28rem) 0.33rem calc(var(--portrait-corner) - 0.28rem);
-  background: var(--accent-wash);
-  object-fit: cover;
-  object-position: 68% center;
+  transform: translateX(-50%);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portrait-frame { transition: transform 230ms ease, box-shadow 230ms ease; }
-  .profile-portrait:hover .portrait-frame {
-    transform: translate(-0.25rem, -0.35rem) rotate(-1deg);
-    box-shadow: 0 1.15rem 1.8rem rgb(32 52 73 / 16%), 0 0.12rem 0.35rem rgb(32 52 73 / 8%);
+  .portrait-field, .portrait-subject, .portrait-orbit-front { transition: transform 240ms cubic-bezier(0.2, 0.72, 0.3, 1); }
+
+  .portrait-field {
+    transform: translate(calc(-0.8rem * var(--portrait-x)), calc(-0.65rem * var(--portrait-y)));
+  }
+
+  .portrait-subject {
+    transform:
+      translate(calc(0.62rem * var(--portrait-x)), calc(0.54rem * var(--portrait-y)))
+      rotateX(calc(-7deg * var(--portrait-y)))
+      rotateY(calc(9deg * var(--portrait-x)));
+  }
+
+  .portrait-orbit-front {
+    transform:
+      translate(calc(-50% + 0.95rem * var(--portrait-x)), calc(-50% + 0.8rem * var(--portrait-y)))
+      rotate(var(--orbit-angle));
   }
 }
 
@@ -576,7 +626,7 @@ h2 {
 
 @media (max-width: 35rem) {
   .profile {
-    grid-template-columns: minmax(0, 1fr) clamp(6.25rem, 31vw, 8.5rem);
+    grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 33vw, 9.25rem);
     grid-template-rows: auto auto;
     align-items: start;
     gap: 0.45rem 0.9rem;
@@ -587,15 +637,14 @@ h2 {
   .profile h1 { grid-area: 1 / 1; align-self: end; font-size: clamp(2.05rem, 9.5vw, 3.4rem); }
   .profile-affiliation { grid-area: 2 / 1; margin-top: 0; font-size: 0.96rem; }
   .profile-portrait {
-    --portrait-offset: 0.65rem;
-    --portrait-corner: 0.7rem;
     grid-area: 1 / 2 / 3;
     align-self: center;
+    aspect-ratio: 0.97;
   }
 
-  .portrait-frame { padding: 0.16rem; }
-  .portrait-image { aspect-ratio: 9 / 10; object-position: 74% center; }
-  .portrait-accent { right: 0.28rem; bottom: 0.33rem; box-shadow: 0 0 0 0.11rem rgb(158 210 190 / 18%); }
+  .portrait-image { bottom: 1%; width: 140%; }
+  .portrait-orbit-cross, .portrait-orbit-front { display: none; }
+  .portrait-point { box-shadow: 0 0 0 0.08rem rgb(124 161 159 / 20%); }
   .profile-intro, .profile-links { grid-column: 1 / -1; }
   .profile-intro { margin-top: 0.6rem; }
   .profile-links { gap: 0.4rem; margin-top: 0.48rem; }

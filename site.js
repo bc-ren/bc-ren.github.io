@@ -97,3 +97,36 @@ filters.addEventListener("click", (event) => {
   publicationStatus.textContent = `${visible} ${visible === 1 ? "paper" : "papers"} shown.`;
   scheduleNavigationUpdate();
 });
+
+const portrait = document.querySelector(".profile-portrait");
+const portraitMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+let portraitFrame = 0;
+let portraitPointer;
+
+function resetPortrait() {
+  cancelAnimationFrame(portraitFrame);
+  portraitFrame = 0;
+  portrait.style.removeProperty("--portrait-x");
+  portrait.style.removeProperty("--portrait-y");
+}
+
+portrait.addEventListener("pointermove", (event) => {
+  if (!portraitMotion.matches || event.pointerType === "touch") return;
+
+  portraitPointer = [event.clientX, event.clientY];
+  if (portraitFrame) return;
+
+  portraitFrame = requestAnimationFrame(() => {
+    portraitFrame = 0;
+    const { left, top, width, height } = portrait.getBoundingClientRect();
+    const [pointerX, pointerY] = portraitPointer;
+    const x = 2 * (pointerX - left) / width - 1;
+    const y = 2 * (pointerY - top) / height - 1;
+    portrait.style.setProperty("--portrait-x", x.toFixed(3));
+    portrait.style.setProperty("--portrait-y", y.toFixed(3));
+  });
+}, { passive: true });
+
+portrait.addEventListener("pointerleave", resetPortrait);
+portrait.addEventListener("pointercancel", resetPortrait);
+portraitMotion.addEventListener("change", resetPortrait);
