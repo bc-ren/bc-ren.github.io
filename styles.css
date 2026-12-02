@@ -308,6 +308,13 @@ h2 {
   margin-bottom: 1.15rem;
 }
 
+.publication-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+}
+
 .publication-filters {
   display: flex;
   flex-wrap: wrap;
@@ -379,8 +386,12 @@ h2 {
   line-height: 1.38;
 }
 
-.paper-copy h3 a { color: #263e56; text-decoration: none; }
-.paper-copy h3 a:hover, .paper-copy h3 a:focus-visible { color: var(--accent); text-decoration: underline; }
+.paper-copy h3 a, .bibliography-paper h4 a { color: #263e56; text-decoration: none; }
+.paper-copy h3 a:hover, .paper-copy h3 a:focus-visible,
+.bibliography-paper h4 a:hover, .bibliography-paper h4 a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
 
 .paper-authors {
   margin-top: 0.33rem;
@@ -414,6 +425,41 @@ h2 {
   border-left: 2px solid #9abbb6;
   background: var(--accent-wash);
 }
+
+.bibliography { margin-top: clamp(1.7rem, 3vw, 2.65rem); }
+.bibliography-link { font-size: 0.88rem; font-weight: 560; }
+
+.bibliography-year {
+  display: grid;
+  grid-template-columns: 4.15rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem 1.25rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.bibliography-year h3 {
+  color: var(--accent);
+  font: 650 1rem / 1.45 var(--mono);
+}
+
+.bibliography-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bibliography-paper h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.42;
+}
+
+.bibliography-paper .paper-authors { margin-top: 0.17rem; }
+.bibliography-venue { color: var(--muted); font-size: 0.86rem; }
 
 .interests {
   padding-inline-start: clamp(1.35rem, 2.3vw, 2rem);
@@ -523,7 +569,10 @@ h2 {
   .paper-copy h3 { max-width: 54rem; }
 
   .news-list time, .paper-index, .publication-filters button, .cv-period { font-size: 1.02rem; }
-  .paper-authors, .paper-citation, .cv-location, .cv-description, .site-footer { font-size: 1.09rem; }
+  .paper-authors, .paper-citation, .bibliography-link, .bibliography-venue,
+  .cv-location, .cv-description, .site-footer { font-size: 1.09rem; }
+  .bibliography-year h3 { font-size: 1.14rem; }
+  .bibliography-paper h4 { font-size: 1.25rem; }
   .publication-filters button, .paper-citation summary { min-height: 2.25rem; }
 }
 
@@ -603,6 +652,7 @@ h2 {
   .section-heading { margin-bottom: 0.9rem; }
   .publication { grid-template-columns: minmax(0, 1fr); gap: 0.57rem; padding-block: 1.05rem; }
   .paper-index { display: flex; align-items: baseline; width: fit-content; gap: 0.52rem; padding: 0.25rem 0.42rem; }
+  .bibliography-year { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 22rem) {
