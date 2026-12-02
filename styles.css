@@ -525,10 +525,11 @@ h2 {
   white-space: nowrap;
 }
 
-.paper-metric:hover, .paper-metric:focus-visible { border-color: currentColor; text-decoration: underline; }
-
-.paper-metric-ccf { border-color: #9cdab7; background: #d2f6e0; color: #075e40; }
+.paper-metric-ccf[data-ccf-grade="A"] { border-color: #efa1b1; background: #ffe1e7; color: #a61e38; }
+.paper-metric-ccf[data-ccf-grade="B"] { border-color: #b2c6f3; background: #e4edff; color: #254ba5; }
+.paper-metric-ccf[data-ccf-grade="C"] { border-color: #9ed9c2; background: #dbf5ea; color: #0c664d; }
 .paper-metric-jif { border-color: #f6be84; background: #ffe3c3; color: #8d370e; }
+.paper-metric:hover, .paper-metric:focus-visible { border-color: currentColor; text-decoration: underline; }
 .paper-metric-year { font-weight: 460; }
 
 .bibliography { margin-top: clamp(1.7rem, 3vw, 2.65rem); }
