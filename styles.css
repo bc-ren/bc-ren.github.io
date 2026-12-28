@@ -611,6 +611,14 @@ h2 {
   text-align: center;
 }
 .news-list strong { color: var(--ink); font-weight: 640; }
+.news-featured {
+  padding: 0.7rem 0.9rem;
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent-wash);
+}
+.news-featured p { color: var(--ink); }
+.news-featured a { font-weight: 750; text-decoration: underline; }
 
 .cv-section {
   padding-block: clamp(2rem, 3.4vw, 3.25rem);
